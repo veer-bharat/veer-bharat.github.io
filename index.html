@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veer Bharat Kahaniyan</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#10160f;color:#f3efe2;line-height:1.6}
+header{text-align:center;padding:56px 20px;background:linear-gradient(#ff99332e,#13880822);border-bottom:4px solid #ff9933}
+h1{font-size:2.2rem;line-height:1.2}h2{margin-bottom:14px;color:#ffb561}
+main{max-width:760px;margin:auto;padding:0 18px}section{padding:32px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:#1c261b;border:1px solid #34442f;border-radius:14px;padding:18px}
+.stats b{display:block;font-size:1.8rem;color:#7ed07a}
+.btn{display:inline-block;margin-top:18px;background:#ff9933;color:#111;padding:12px 24px;border-radius:30px;font-weight:700;text-decoration:none}
+footer{text-align:center;padding:24px;opacity:.7;font-size:.85rem}
+</style></head><body>
+<header><h1>🇮🇳 Veer Bharat Kahaniyan</h1><p>30 din ki series: 1 Follower = 1 Indian Army Jawan</p><a class="btn" href="#maidan">Maidan mein aaiye</a></header>
+<main>
+<section id="series"><h2>Ab tak ki ginti</h2>
+<p>Har naya follower ek jawan ban kar seema par saath khada hota hai.</p><br>
+<div class="grid stats"><div class="card"><b>484</b>followers jawan</div><div class="card"><b>2,00,000</b>saamne Pakistani soldiers</div><div class="card"><b>6 / 30</b>din</div></div></section>
+<section><h2>Safar</h2><div class="grid stats">
+<div class="card"><b>9</b>Day 2</div><div class="card"><b>25</b>Day 3 (+16)</div><div class="card"><b>39</b>Day 4 (+14)</div><div class="card"><b>121</b>Day 5 (+82)</div><div class="card"><b>484</b>Day 6 (+363)</div></div></section>
+<section><h2>Pehla Jawan</h2><div class="card">🫡 @veer._.bharat</div></section>
+<section><h2>Aap bhi jawan baniye</h2><div class="card">Follow kijiye aur comment mein apna username likhiye.</div></section>
+<section id="maidan"><h2>Jawan Maidan</h2>
+<p>Ungli se maidan ko kheench kar ghoomiye, ya apna username khojiye.</p>
+<form id="f" style="display:flex;gap:8px;margin:12px 0"><input id="q" placeholder="@username ya jawan number" style="flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid #34442f;background:#1c261b;color:#fff"><button class="btn" style="margin:0;border:0">Khojo</button></form>
+<canvas id="c" style="width:100%;height:75vh;border-radius:14px;touch-action:none;display:block;cursor:grab" aria-label="Jawan maidan"></canvas>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" style="margin:0;border:0" id="play">▶ Video</button><button class="btn" style="margin:0;border:0" id="border">Seema dekhiye</button><button class="btn" style="margin:0;border:0" id="army">Hamari sena</button></div>
+<p id="m" role="status"></p></section>
+<script>
+// Followers ke username yahan jodiye, joining order mein
+const NAMES=["@veer._.bharat", "@abhay_pratap_singh_095", "@amit_yadav_ji_7686", "@rekha_____4521", "@swayam__prabhuu", "@mahesbwar_for_you27", "@harsh708760", "@jagsir4112", "@its_omkya_071", "@manjotkaurgill16", "@vishalbhie01", "@cryptx_.ayush", "@totallynot__mafijur_906", "@rahul8003694", "@whyz_prithvi", "@mr_lucky_9190", "@ayush__hembrom01", "@lucky__4798", "@daniya_basit", "@_anaspathan.07", "@a.p_singh_panwar", "@tag.alfine", "@its_arsh_v7", "@pundirkaran8468", "@manrajsidhu88", "@adhid__0007__", "@vijay__nayak002", "@siddharth_77_75", "@desh_kifauj_", "@m0stly_ghilman", "@utkarshkumar3066", "@_altmash.07", "@___c_h_o_u_d_h_a_r_y___ji", "@krish.shah.5245", "@sufiyanedition", "@atta_ulla_bhutt", "@umair_rezamd", "@user212737380830", "@dragon.329889", "@editor__boy_1027", "@_.namish._.sahnii11", "@golu.diwakar.6", "@taalib3147", "@_____ujjawal_veram", "@manishakamble5584", "@rajveer___5500", "@xetry___7", "@oye_lakshya81", "@devanksingh1899", "@junaid_kh3_", "@vinaysoni9443", "@samarthhh_.09", "@harsh_kumar_12367", "@samruddhi68664", "@ishugarg25", "@being___afzal", "@itx.__.micky__", "@yajah_and_kalp", "@akaayush207", "@sup.riyo777", "@gy624732", "@iamboy6545", "@shah_artist_ily", "@anay_singh_chandel_122", "@hema.hupta", "@sonisharma7554", "@suchit_kesharwani", "@mr_yashpal_004", "@hetal_rudakiya9", "@33nhvm6h", "@pinki383248", "@__oye._.aditya._.raj__12", "@dhonirohit15", "@indarjit_chhatria", "@ayush_yadav_6511", "@abhijit_kr_bauri_121", "@savitaben_0000", "@its.varad95", "@tsg_aditya_jatav", "@suro.jit2122", "@umair75570", "@burhanuddinpro135", "@krish_chandel_4206", "@ayanshjaiswal859", "@tulsi___suryavanshi", "@toxic._.skh._", "@s.a.m.i.r_u.d.d.i.n", "@kiran_____sardsr______jj", "@golu_prajapati_9928", "@ansh_rai587", "@samar.thya29", "@ravindermanjeet", "@x_boy_s_u_b_h_a_m_", "@negiguddiarjun", "@ros712271", "@rudramahe30", "@munawar_1985", "@its_brahaman_king_845418", "@devender_1878", "@chamiyal_ji8", "@rama_dhani_4242", "@siya_gupta_222", "@prithvi_thakur_00009", "@iam_rudra_71", "@s_u_b_h_o_11105", "@yash_singh_7891", "@sanghayaju", "@sathvikraman_20_13", "@myank3769", "@chivesh07", "@your_saksham_99", "@rishi_vlogs_000", "@itz_ritik_jatav50", "@anshu_sony_2580", "@girish_pawar_235", "@sanjuverma9780", "@___gannu.__.star", "@navdeep77585", "@saurav___kumar___sardar", "@ratan__prajapati", "@ganeshbhagatganeshbhagatka", "@kirtan.khanal", "@deejey_sourabh_mh33", "@aaryan_jivani_07", "@bhrtbhaaiibaamloliiyaaa", "@kalamurthykc", "@prem06136", "@904mahi", "@aakash_sahu_3112", "@kuldeep7878280", "@_prince_rathii_", "@yadav_mr_xx_ankit", "@prince_kal77", "@sanjay__lohra01", "@leopard.4098712", "@itzz_kris1234", "@sunnymishra4665", "@priyanshu19087", "@gona__10", "@hr_02_am_0007", "@____s_h_r_e_y_a_s_h_____", "@raj6732314", "@shivam_s.k_boss326", "@mohit__king__76k", "@zalaont", "@parthsinh__rajuput", "@itz_kano_gohil_67", "@sevak_parth.23", "@dilsa_ngma", "@jagdish_rathod_2.0", "@harshal_2300_", "@noir._.nector", "@__lalita_46", "@ofc__tg_.18", "@anujjj6638", "@raj_rajpoot315_a_s", "@raja_kushwaha_jii_01", "@i_m_ran_molla", "@golu__bihari___bhai", "@sona_devi_63", "@tarjan_29", "@konain__pathan00", "@met_sahab_ji_03", "@hlo_deepak_", "@official_xtr2", "@mr_gopii_750", "@factwalamantri", "@mr_subhan_rk_99", "@mr_sujit_883", "@your_satyam_singh_rajput_844", "@_ll_sky_mohit_ll_", "@pawvz100", "@aahrran_kanojia", "@nayan10194", "@pvt_.sai._07", "@ft.alfaizzz_", "@arti_chaudhary_2244", "@bishuram_reang", "@aryan.raj00111", "@cute_diya_3345", "@abhishek__0857", "@nileshraval303", "@_the_car_deteling_sachin_112", "@____bolero_b8_power", "@babluance1983", "@raju_boss__x302", "@jay___022", "@my_lifi_gol__ethickl_hackar__", "@mr__sachin__koshik_", "@princechourasiya018", "@shivraj__ptel", "@itz_rudra_wani", "@sohon___das2013", "@73danger_yt", "@dbaishali922", "@anshul.aia_99080", "@nikhil_sinh_75", "@dhritisman349", "@arshadkeeperboii17", "@mr_nishu_bhai_855", "@narendrakewat4785", "@lx__ajit__o1", "@bishno_____29___", "@saurav_kumar_84514", "@bikram_raj_003", "@laxmi.kushawah.71", "@kalpesh_gurav_260", "@mad_gaming0266", "@___useless___20", "@harshit.ishere__", "@romitatakhellambam68", "@abhishekprajapati__10k", "@vijaymishra7529", "@mr_anurag_yadav105", "@mr_mrs_deewan", "@dadds_call", "@__mr__tom__875", "@adarshverma_121314_", "@ravi___220405", "@jimmy___7117", "@arjun___28__bhurkade", "@up_57.ak", "@vishal_kamle_097", "@mohammad_a_y_a_n_", "@rajveer_singh_solanki_7896", "@dk817962", "@jr___aarish__786", "@kamalbhati_01", "@kushwah_ji_7_7", "@____sep.era", "@sameer_vaghela_0002", "@iam_munna_111", "@_iamaakashaggarwal", "@___armaan__018", "@lokeshkher687", "@pbx_syco03", "@arvindkumar94118", "@mr_akshy_9999", "@focus_onhustle", "@hawk.2772292", "@budraj_nayak", "@punit_haryana_009", "@salman_khan15523", "@ravi_sarkar_6363", "@its_ritik_patel_7", "@_gauttam_bhupendra_021_", "@not_pthn", "@mr_ravan_5600", "@_imblindyyy", "@_crazy_boy109", "@prem__smarty__007", "@bholarawat756", "@saharia.nur", "@its__chandan_singh__7295", "@xlindrajeet", "@archana42724", "@rishab_kashyap00", "@ssalim__mmirza__789", "@itz_______saina___________6490", "@nakesh_solanki5", "@mahandra_offf", "@rajeshparmar3467", "@sar_kim_125", "@ll__sufiiii__", "@___kartik0705___", "@____ak___ak___001", "@lieutenant_pushkar99", "@brocode_automotive_pimplegurav", "@poraginti", "@hyy_sudhir._s11", "@minusharma67890", "@traderdhruv890", "@aryan_madane_1115", "@its_samar_yadav_2727______ahir", "@___nabodit___", "@akhib8695", "@ranjeet._.singh._.indawat", "@haadi51639", "@aditya_kurund_boss", "@yourr_vanshit", "@vishal_bhai43499", "@ishaan_jatt_2009", "@aka.sanatan.7", "@king___bashir__0786", "@bhrat_panchal_vip_144", "@dipak__rana_on_fire", "@dipendra_rajbhar_93", "@kalpanarohit535", "@virutavar", "@i_am_yash_7776", "@rahul_goyat0", "@abhishek____darling", "@its.sann_sa_295", "@kanbha_koli_720", "@vexly7.anurxg", "@aditya_chandel", "@rajesh181540", "@kavy_9898", "@toman_jerry_307", "@01_prashant_1", "@baloch_x_anime", "@ll___aashu___bhai10k", "@talukdar.__", "@sachin.__1011", "@the_pranjal__0", "@faisu_khan_br22", "@its_omya_sarjine_7", "@yug_khimsuriya", "@pramilasonavane9", "@kushan_dubey", "@__pradeep_official10", "@manju__gupta__1234", "@simran426929", "@sameersinghhh.iyc", "@mr_mridu_4x", "@irfan_______7x", "@aayush_hr006", "@mr_perfect_07723", "@fit.shivu009", "@akashjagtap685", "@shaikh_hamza_op", "@gx___sunny", "@sulender.__001", "@rohit_brijwasi7", "@mayank_6_jaat", "@stylishboy67070", "@ramji_kobiya_1204", "@manan_kaushikk", "@ram_uikey2004", "@rdx___rehan_", "@your_chandrasen_here", "@its_ravi_kuswaha_909", "@umeir_sheikh_78", "@saniprajapati884", "@chitranshu.dhurve750", "@mr____krishna____9999", "@rohi_das011", "@rana_virat001", "@subo_king_2098", "@badmoah_ji_302", "@ankit_goswami147", "@mr_omkar_patil_5656", "@hardikian_suman_33_dey", "@ff_zain_786___", "@its_goldi_kahar", "@parinamdev01_", "@paras_sharma_180", "@rehan_pasha__777", "@pavanparmar909", "@a_s_v_i_t_b_h_a_i__555", "@rahul0o56", "@dheeraj_changra_0313", "@off_chandan_raj", "@itzz__arsh__x23", "@rhino.12693715", "@cv1212121212", "@spotter_aryyann.777", "@subhopramanik2024", "@editx.rhc", "@13_rk_lover_ii", "@itz__neeraj__official__", "@lembhersarpanch", "@dhoni_rajput_004", "@_sameer_vaishnav_01", "@mahesh_satiya969", "@deva__gujjar__007_", "@_vibe_with_aman_hub", "@znx_shiba_73", "@mr_reoo_", "@_ghosh_raj_18", "@preet6377love", "@bhavesh___nawab_8198", "@shivamdesai1329", "@mr_shyam_joshi", "@shivasuryadmc1", "@raunak_sahu_up66", "@ashish_dhoundiyal_", "@rajpaswan.90", "@_sanjay_meena_1000_", "@itz______arnab_00", "@slashyxdude", "@dikshasingh5067", "@salmansk786____", "@gagan_saini_315._", "@soura_bh8951", "@_aditya_yadav_8676", "@hardev_pb29", "@__saurab_pathak__", "@dev_yaduvanshiiiiii", "@mr_abhishek_yadav63", "@dhamel_harsh_official", "@pradeep_dj_88667", "@arshyan_9777", "@cuti__quin_20k", "@dnyandev844", "@ajayeroy11", "@zainx_____01", "@ig_koustab_", "@okky.ayyan", "@vasoyaneel_99", "@kishorpawar8752", "@mr__raj__r_s_", "@ankit6366173", "@kumaribittu929", "@sunil269420", "@ma_n_as_7", "@avinash_sarswat19", "@bheemgujjar98", "@rajesh_maheli___", "@ll_sann_ji_18", "@official_sonu_nokha_295", "@harshkashyap0610", "@_its_hasu_rabari", "@t_h_o_n_o_s_e_r_a_m_g_a_r_h", "@sanjeevlodhi806", "@sikander_rana_bhatpura", "@durgesh84089", "@kmanpreet34567", "@_itzz__yashuu_", "@khushal_aanjana_18", "@kashyap_ji_up_43_____", "@harsh_rohilla_15", "@ye_anuuu", "@x__hirdeypreet.s__1984", "@_the.uzairrr_", "@rajputt_parveen_007", "@offcial_rihan_kha_1", "@dheeraj_dhkd_006", "@hezaljain2024", "@ansh___yadav_ji18", "@rishi861504", "@happy0011915", "@__ashishhhhh__62___", "@roshan_mishar_1190", "@mehul_karotra9984", "@gabbar_singh_080", "@kishan_gupta_stm_86", "@ajay_gurjar_70k", "@king_of_pyare__", "@ns___________200__________999", "@ronak_meghwal_609", "@jot_cheema_003", "@m_j_m___8_6_3_0_0_4", "@cg__vikash_362", "@khe__enra_ashem", "@abhay447317", "@abhishekmaber810", "@andrew___lep__", "@zebra.1711724", "@rot_kora_officia", "@supr.abhatkumar", "@_ff_lover_ak_bapu_9x", "@mr_jusab_89nz", "@sha_shank8105", "@amarjeet__official__08", "@vloger_up19wala", "@sheezanahmadbaig_17", "@chandan582156", "@chota_jaat_333", "@fi73942", "@vipinthakur_98", "@_khxn19._", "@pratham_ahirwar_king_of_niwari", "@_dnraj_patel_", "@its_._kashyap_", "@bhati_banaa_001", "@zb.onwheels", "@x__uttam__king", "@kartik614141", "@goku_ff_2009_", "@itz_aarav_kaushik_", "@iam_prem_nayak__007", "@rohit___bhati___07", "@__mayur__saikia__", "@rk_thakor_official_01", "@tushar_1204king", "@elisabethmallick", "@rahul_jangid_0009", "@reindeer.711535", "@itz__yasin__1k", "@sajan_editor_14", "@motivational__mind_s", "@lx_ankku_750", "@maulik_thakor_offficial_", "@banna_thi.kerpura"];
+const TOTAL=NAMES.length,COLS=7;
+const c=document.getElementById('c'),$=id=>document.getElementById(id);
+let x=c.getContext('2d'),vid=0,w,h,hz,f,cx=0,cz=0,tx=0,tz=0,drag=null,pick=-1;
+const S=Array.from({length:TOTAL},(_,i)=>({i,x:(i%COLS-3)*170,z:Math.floor(i/COLS)*150,n:NAMES[i]||'Jawan #'+(i+1),p:i*1.7}));
+const ZMAX=Math.floor((TOTAL-1)/COLS)*150;
+const ROWS=400,PER=500,CHUNK=20,SP=70,GAP=260,ROWGAP=60; // 400 x 500 = 2,00,000
+let strips,ch=230,th=230;
+function clamp(){tx=Math.max(-560,Math.min(560,tx));tz=Math.max(-430,Math.min(ZMAX+60,tz))}
+function size(){const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);hz=h*.3;f=Math.max(w,420)*.95}
+const P=(X,Y,Z)=>{const k=f/(Z-cz);return[w/2+(X-cx)*k,hz+(ch-Y)*k]};
+function poly(col,pts){x.fillStyle=col;x.beginPath();pts.forEach((p,n)=>n?x.lineTo(...p):x.moveTo(...p));x.fill()}
+function box(X,Y,Z,a,b,d,front,side,top){const l=X-a/2,r=X+a/2,t=Y+b,n=Z-d/2,o=Z+d/2;
+ if(cx<l)poly(side,[P(l,Y,n),P(l,t,n),P(l,t,o),P(l,Y,o)]);
+ if(cx>r)poly(side,[P(r,Y,n),P(r,t,n),P(r,t,o),P(r,Y,o)]);
+ poly(top,[P(l,t,n),P(r,t,n),P(r,t,o),P(l,t,o)]);
+ poly(front,[P(l,Y,n),P(r,Y,n),P(r,t,n),P(l,t,n)])}
+// Har din ke baad total followers: Day 1, 2, 3, 4, 5
+S[0].x=0;S[0].z=-160;
+const DAYS=[1,10,26,40,122,485],FIRST=[0,...DAYS.slice(0,-1)],DUR=3.2;
+S.forEach(s=>s.day=DAYS.findIndex(n=>s.i<n)+1);
+function blockSprite(e){const o=document.createElement('canvas');o.width=300;o.height=480;const keep=[x,w,hz,f,cx,cz,ch,pick];
+ x=o.getContext('2d');x.scale(3,3);w=100;f=600;cx=30;cz=-600;ch=230;hz=150-ch;pick=-1;
+ soldier({i:-2,x:0,z:0,p:0,e,ghost:1},0);[x,w,hz,f,cx,cz,ch,pick]=keep;return o}
+let THEM;
+function makeStrip(q){const o=document.createElement('canvas');o.width=Math.ceil(CHUNK*SP*q);o.height=Math.ceil(170*q);const g=o.getContext('2d');
+ for(let i=0;i<CHUNK;i++)g.drawImage(THEM,(i*SP-15)*q,5*q,100*q,160*q);return o}
+// saaf tukdiyan: har tukdi me 20 x 10 sainik, beech me raasta
+function horde(){const z0=ZMAX+800,W=CHUNK*SP,T=W+GAP,N=PER/CHUNK,left=-(N*T-GAP)/2;
+ for(let r=ROWS-1;r>=0;r--){const z=z0+r*ROWGAP+Math.floor(r/10)*200,d=z-cz;if(d<150)continue;
+  const k=f/d,y=hz+ch*k-155*k,H=170*k,img=strips[k>.45?0:k>.15?1:2];
+  const a=Math.max(0,Math.floor((cx-w/2/k-left)/T)),b=Math.min(N-1,Math.floor((cx+w/2/k-left)/T));
+  x.globalAlpha=Math.max(.45,Math.min(1,1.08-d/26000));
+  for(let n=a;n<=b;n++)x.drawImage(img,w/2+(left+n*T-cx)*k,y,W*k,H)}
+ x.globalAlpha=1}
+THEM=blockSprite(1);
+strips=[1.4,.5,.17].map(makeStrip);
+function soldier(s,t){
+ x.globalAlpha=pick>=0&&!s.ghost&&!s.e&&s.z<S[pick].z&&Math.abs(s.x-S[pick].x)<200?.18:1;
+ if(s.i!==0)return body(s,t);
+ const d=s.z-cz;if(d<150||d>2800)return;
+ const g=P(s.x,0,s.z);x.save();x.translate(...g);x.scale(1.3,1.3);x.translate(-g[0],-g[1]);body(s,t);x.restore();
+ const p=P(s.x,128,s.z);x.font='bold 13px system-ui';x.textAlign='center';const ty=g[1]+(p[1]-g[1])*1.3-28;x.fillStyle='#000d';x.beginPath();x.roundRect(p[0]-75,ty-15,150,21,10);x.fill();x.fillStyle='#ffd23f';x.fillText('★ SENA PRAMUKH ★',p[0],ty)}
+function body(s,t){
+ let drop=0;
+ if(vid&&!s.ghost){const age=(t-vid)/1000-(s.day-1)*DUR;if(age<0)return;const u=age-(s.i-FIRST[s.day-1])*(1.6/(DAYS[s.day-1]-FIRST[s.day-1]));if(u<0)return;drop=Math.max(0,1-u*2)**2*420}
+ const d=s.z-cz;if(d<120||d>2800)return;
+ const U=s.e?['#7b8798','#525c6b','#9aa6b7','#1f5c38']:['#66763f','#46532c','#7d8f50','#46532c'];
+ const b=Math.sin(t/350+s.p)*2+drop,X=s.x,Z=s.z,g=P(X,0,Z),k=f/d;
+ if(g[0]<-80||g[0]>w+80)return;
+ x.fillStyle='#0005';x.beginPath();x.ellipse(g[0],g[1],32*k,9*k,0,0,7);x.fill();
+ if(s.i===pick){x.strokeStyle='#ffd23f';x.lineWidth=3+Math.sin(t/150);x.beginPath();x.ellipse(g[0],g[1],46*k,15*k,0,0,7);x.stroke()}
+ for(const q of[-10,10]){box(X+q,drop,Z,16,8,22,'#222','#111','#333');box(X+q,8+drop,Z,15,30,16,U[3],U[1],U[0])}
+ box(X,38+b,Z,40,42,22,U[0],U[1],U[2]);box(X,38+b,Z-12,42,7,2,'#3a2c1c','#2a1f14','#4a3a28');
+ for(const q of[-27,27])box(X+q,42+b,Z,12,36,15,U[0],U[1],U[2]);
+ box(X,80+b,Z,26,24,22,'#d29a6c','#a9764e','#e2ad80');
+ box(X,101+b,Z,31,11,27,...(s.i===0?['#d61f1f','#9c1212','#f0453a']:[U[3],U[1],U[2]]));
+ for(const q of[-6,6])box(X+q,91+b,Z-12,4,4,1,'#1b1b1b','#111','#222');
+ poly('#1d1d1d',[P(X-30,42+b,Z-18),P(X-25,37+b,Z-18),P(X+30,82+b,Z-18),P(X+26,87+b,Z-18)]);
+ poly('#7a4c27',[P(X-37,38+b,Z-19),P(X-28,29+b,Z-19),P(X-17,44+b,Z-19),P(X-24,52+b,Z-19)]);
+ if(!s.ghost&&(d<800||s.i===pick)){const p=P(X,128+b+(s.i%2)*24,Z),fs=Math.max(9,Math.min(15,13*k));x.font='bold '+fs+'px system-ui';x.textAlign='center';
+  const l=x.measureText(s.n).width+12;x.fillStyle=s.i===0?'#ff9933':'#000b';x.beginPath();x.roundRect(p[0]-l/2,p[1]-fs-3,l,fs+8,6);x.fill();
+  x.fillStyle=s.i===0?'#111':'#fff';x.fillText(s.n,p[0],p[1]);
+  if(s.day===DAYS.length){x.fillStyle='#7ed07a';x.font='bold 9px system-ui';x.fillText('NAYA',p[0],p[1]-fs-6)}}}
+function range(col,base,amp,sp,step,snow){const off=cx*sp,n0=Math.floor(off/step)-1;
+ for(let n=n0;n<n0+w/step+4;n++){const px=n*step-off,ph=base+amp*(.55+.45*Math.abs(Math.sin(n*12.9))),half=step*1.15;
+  poly(col,[[px-half,hz],[px,hz-ph],[px+half,hz]]);
+  if(snow)poly('#f4e9f0',[[px-half*.28,hz-ph*.72],[px,hz-ph],[px+half*.28,hz-ph*.72],[px+half*.1,hz-ph*.77],[px,hz-ph*.68],[px-half*.12,hz-ph*.77]])}}
+function disc(col,a,b,r){x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+function prop(z,side){const d=z-cz;if(d<150||d>3600||z>ZMAX+600)return;const X=side*800,k=f/d;
+ if(Math.round(z/300)%3===0){for(const q of[-30,30])box(X+q,0,z,10,170,10,'#5a4632','#3f3022','#77604a');box(X,170,z,100,60,80,'#8a6b45','#66502f','#a88a5e');box(X,255,z,124,14,100,'#4a3826','#362818','#6a5238')}
+ else{box(X,0,z,22,70,22,'#5a3d24','#402a18','#6f4d30');[[0,110,62],[-35,85,42],[35,90,44]].forEach(([q,y,r])=>disc('#2f5d2c',...P(X+q,y,z),r*k));disc('#47803a',...P(X-12,128,z),34*k)}}
+function draw(t){
+ cx+=(tx-cx)*.1;cz+=(tz-cz)*.1;ch+=(th-ch)*.08;
+ let g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#14204d');g.addColorStop(.45,'#6a4c8c');g.addColorStop(.75,'#e8737a');g.addColorStop(1,'#ffd27a');x.fillStyle=g;x.fillRect(0,0,w,hz);
+ for(let i=0;i<30;i++)disc('#ffffff'+(i%3?'66':'cc'),(i*97)%w,(i*37)%(hz*.4),1);
+ g=x.createRadialGradient(w*.72,hz-50,5,w*.72,hz-50,110);g.addColorStop(0,'#fffbe0');g.addColorStop(.22,'#ffd45e');g.addColorStop(1,'#ffd45e00');x.fillStyle=g;x.fillRect(0,0,w,hz);
+ for(let i=0;i<4;i++){const px=(i*170+t/90)%(w+160)-80,py=hz*.22+(i%3)*24;x.fillStyle='#ffc2b455';x.beginPath();x.ellipse(px,py,55,9,0,0,7);x.ellipse(px+18,py-7,28,11,0,0,7);x.fill()}
+ x.strokeStyle='#1c1228';x.lineWidth=1.5;for(let i=0;i<5;i++){const bx=(t/30+i*40)%(w+80)-40,by=hz*.34+i%3*12,a=Math.sin(t/160+i)*4;x.beginPath();x.moveTo(bx-7,by-a);x.lineTo(bx,by);x.lineTo(bx+7,by-a);x.stroke()}
+ range('#7c6795',40,55,.03,90,1);range('#4b4a6e',18,34,.07,70);range('#2f3f45',4,18,.12,46);
+ g=x.createLinearGradient(0,hz,0,h);g.addColorStop(0,'#9a6a52');g.addColorStop(.25,'#4d4a35');g.addColorStop(1,'#1b2316');x.fillStyle=g;x.fillRect(0,hz,w,h-hz);
+ for(let z=Math.floor((cz+110)/150)*150;z<cz+2600;z+=150){const a=Math.max(z,cz+100),e=z+75;if(e>a)poly('#ffffff0d',[P(-800,0,a),P(800,0,a),P(800,0,e),P(-800,0,e)])}
+ for(let z=Math.floor((cz+3600)/300)*300;z>cz;z-=300){prop(z,-1);prop(z,1)}
+ const far=ZMAX+600;
+ x.globalAlpha=1;horde();
+ {const q=ZMAX+680,d=q-cz;if(d>120&&d<3600){box(-230,0,q,8,230,8,'#ddd','#aaa','#fff');const a=Math.sin(t/280)*6;poly('#fff',[P(-226,160,q),P(-196,160,q),P(-196,230,q),P(-226,230,q)]);poly('#0b5d2a',[P(-196,160,q),P(-105,160+a,q),P(-105,230+a,q),P(-196,230,q)]);const m=P(-152,196+a/2,q),r=19*f/d;disc('#fff',...m,r);disc('#0b5d2a',m[0]+r*.4,m[1]-r*.25,r*.85)}}
+ if(far-cz>120){for(let q=-800;q<=800;q+=100)box(q,0,far,10,80,10,'#5a4632','#3f3022','#77604a');
+  for(const y of[35,65])box(0,y,far,1600,3,2,'#bbb','#888','#ddd');
+  box(100,0,far-20,8,300,8,'#ddd','#aaa','#fff');const a=Math.sin(t/250)*6;
+  ['#138808','#fff','#ff9933'].forEach((col,n)=>poly(col,[P(104,210+n*28,far-20),P(230,210+n*28+a,far-20),P(230,238+n*28+a,far-20),P(104,238+n*28,far-20)]));
+  const m=P(166,252+a/2,far-20);x.strokeStyle='#000080';x.beginPath();x.arc(...m,11*f/(far-20-cz),0,7);x.stroke()}
+ [...S].sort((a,b)=>b.z-a.z||Math.abs(b.x-cx)-Math.abs(a.x-cx)).forEach(s=>soldier(s,t));x.globalAlpha=1;
+ const fog=x.createLinearGradient(0,hz-20,0,hz+90);fog.addColorStop(0,'#e8928000');fog.addColorStop(.3,'#e8928055');fog.addColorStop(1,'#e8928000');x.fillStyle=fog;x.fillRect(0,hz-20,w,110);
+ for(let i=0;i<26;i++){x.fillStyle='#ffb45a88';x.fillRect((i*83+t/40)%w,h-((t/(30+i%5*9)+i*61)%(h*.7)),2,2)}
+ const v=x.createRadialGradient(w/2,h*.45,h*.25,w/2,h*.5,h*.75);v.addColorStop(0,'#0000');v.addColorStop(1,'#000a');x.fillStyle=v;x.fillRect(0,0,w,h);
+ if(ch>500){x.font='bold 18px system-ui';x.textAlign='center';x.fillStyle='#000a';x.beginPath();x.roundRect(w/2-130,14,260,34,17);x.fill();x.fillStyle='#fff';x.fillText('Saamne 2,00,000 sainik',w/2,37)}
+ if(vid){const e=Math.max(0,(t-vid)/1000),n=Math.floor(e/DUR);
+  if(n<DAYS.length){const a=FIRST[n],last=S[DAYS[n]-1];tx=Math.sin(e*.6)*200;tz=(n?S[a].z:0)-430+Math.min(1,(e%DUR)/DUR)*Math.min(300,last.z-S[a].z);th=330;
+   banner(n?'Day '+(n+1)+': +'+(DAYS[n]-a)+' jawan  |  Total '+(DAYS[n]-1):'Day 1: Sena Pramukh')}
+  else if(n<DAYS.length+2){tx=0;tz=ZMAX-900;th=1100}
+  else{vid=0;th=1100}}
+ requestAnimationFrame(draw)}
+function banner(m){x.font='bold 16px system-ui';x.textAlign='center';const l=x.measureText(m).width+30;x.fillStyle='#000c';x.beginPath();x.roundRect(w/2-l/2,h-58,l,36,18);x.fill();x.fillStyle='#ffb561';x.fillText(m,w/2,h-35)}
+c.onpointerdown=e=>{vid=0;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;tx-=(e.clientX-drag[0])*1.3;tz+=(e.clientY-drag[1])*2;drag=[e.clientX,e.clientY];clamp()};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+$('f').onsubmit=e=>{e.preventDefault();vid=0;
+ const v=$('q').value.trim().toLowerCase().replace(/^[@#]/,'');if(!v)return;
+ const i=/^\d+$/.test(v)?v-1:(n=>n<0&&v.length>2?S.findIndex(s=>s.n.toLowerCase().includes(v)):n)(S.findIndex(s=>s.n.toLowerCase().replace('@','')===v));
+ if(!S[i]){$('m').textContent='Yeh naam abhi list mein nahi hai.';return}
+ pick=i;th=230;tx=S[i].x;tz=S[i].z-360;clamp();$('m').textContent=S[i].n+' mil gaya!'};
+$('play').onclick=()=>{vid=performance.now();pick=-1};$('border').onclick=()=>{vid=0;tx=0;tz=ZMAX-900;th=1100};$('army').onclick=()=>{vid=0;tx=0;tz=-400;th=230};
+addEventListener('resize',size);size();tz=cz=-400;requestAnimationFrame(draw);
+</script>
+</main><footer>Yeh ek creative fan series hai. Indian Army ki official website nahi hai.</footer>
+</body></html>
