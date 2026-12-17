@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veer Bharat Series</title><style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,sans-serif;background:#0d1118;color:#f3efe2;line-height:1.5;max-width:760px;margin:auto;padding:12px}
+h1{text-align:center;font-size:1.6rem;color:#ffb561;margin:8px 0}
+input{width:100%;padding:16px;font-size:1.15rem;border-radius:14px;border:2px solid #ff9933;background:#1b2230;color:#fff}
+button{border:0;border-radius:30px;background:#ff9933;color:#111;font-weight:800;font-size:1rem;padding:14px;cursor:pointer}
+#find{width:100%;font-size:1.4rem;padding:18px;margin:10px 0}
+#m{color:#ffd23f;font-weight:700;min-height:1.5em;text-align:center}
+canvas{width:100%;height:78vh;border-radius:14px;touch-action:none;display:block}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1}
+#sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}#sug button{background:#1b2230;color:#ffe27a;border:1px solid #ff9933;padding:10px 14px}
+h2{font-size:1.2rem;color:#ffb561;margin:22px 0 10px}.card{background:#1b2230;border:1px solid #2e3a50;border-radius:14px;padding:14px}.card p+p{margin-top:8px}.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));text-align:center}.grid b{display:block;font-size:1.4rem;color:#7ed07a}.ig{display:block;text-align:center;margin-top:12px;background:#ff9933;color:#111;font-weight:800;padding:14px;border-radius:30px;text-decoration:none}
+p.note{text-align:center;opacity:.75;font-size:.85rem;margin:14px 0}
+</style></head><body>
+<h1>🇮🇳 1 Follower = 1 Jawan</h1>
+<form id="f"><input id="q" placeholder="Apna Instagram username likhiye" autocapitalize="off" autocorrect="off" aria-label="username"><button id="find">🔍 APNA NAAM DEKHIYE</button></form>
+<div id="sug"></div>
+<p id="m" role="status"></p>
+<canvas id="c" aria-label="Maidan: baayi taraf Pakistan, daayi taraf India ki sena"></canvas>
+<div class="row"><button id="rl">⟲ Ghumo</button><button id="spin">🔄 360°</button><button id="rr">Ghumo ⟳</button></div>
+<div class="row"><button id="play">▶ Video</button><button id="home">⚔️ Samna</button><button id="near">➕ Paas</button><button id="far">➖ Door</button></div>
+<p class="note">Ungli daayen-baayen: 360° ghoomiye. Upar-neeche: aage-peeche chaliye. Maidan me 400 jawan dikhte hain, apna naam upar khojiye.</p>
+<section><h2>🎬 Ye video series kis bare me hai?</h2>
+<div class="card"><p><b>1 Follower = 1 Indian Army Jawan.</b> Ek taraf seema paar 2,00,000 Pakistani sainik, aur is taraf hamari fauj jo har naye follower ke saath badhti hai. Shuruat ek akele jawan @veer._.bharat se hui thi.</p>
+<p>Ye 30 din ki 3D block animation reel series hai. Har din ek nayi video aati hai, jisme naye jawano ki entry hoti hai aur unke naam liye jaate hain.</p></div></section>
+<section><h2>📊 Ab tak ki ginti</h2><div class="grid"><div class="card"><b>484</b>hamare jawan</div><div class="card"><b>2,00,000</b>saamne</div><div class="card"><b>6 / 30</b>din</div></div></section>
+<section><h2>🚩 Safar</h2><div class="grid"><div class="card"><b>9</b>Day 2</div><div class="card"><b>25</b>Day 3 (+16)</div><div class="card"><b>39</b>Day 4 (+14)</div><div class="card"><b>121</b>Day 5 (+82)</div><div class="card"><b>484</b>Day 6 (+363)</div></div></section>
+<section><h2>🫡 Sena Pramukh</h2><div class="card">@veer._.bharat, laal topi wala pehla jawan.</div></section>
+<section><h2>➕ Aap bhi jawan baniye</h2><div class="card"><p>1. Instagram par @veer._.bharat ko follow kijiye<br>2. Video ke comment me apna username likhiye<br>3. Agle update me apna naam maidan me khojiye</p>
+<a class="ig" href="https://www.instagram.com/veer._.bharat" target="_blank" rel="noopener">Instagram par follow kijiye</a></div></section>
+<p class="note">Yeh ek creative fan series hai, Indian Army ki official website nahi.</p>
+<script>
+const NAMES=["@veer._.bharat", "@abhay_pratap_singh_095", "@amit_yadav_ji_7686", "@rekha_____4521", "@swayam__prabhuu", "@mahesbwar_for_you27", "@harsh708760", "@jagsir4112", "@its_omkya_071", "@manjotkaurgill16", "@vishalbhie01", "@cryptx_.ayush", "@totallynot__mafijur_906", "@rahul8003694", "@whyz_prithvi", "@mr_lucky_9190", "@ayush__hembrom01", "@lucky__4798", "@daniya_basit", "@_anaspathan.07", "@a.p_singh_panwar", "@tag.alfine", "@its_arsh_v7", "@pundirkaran8468", "@manrajsidhu88", "@adhid__0007__", "@vijay__nayak002", "@siddharth_77_75", "@desh_kifauj_", "@m0stly_ghilman", "@utkarshkumar3066", "@_altmash.07", "@___c_h_o_u_d_h_a_r_y___ji", "@krish.shah.5245", "@sufiyanedition", "@atta_ulla_bhutt", "@umair_rezamd", "@user212737380830", "@dragon.329889", "@editor__boy_1027", "@_.namish._.sahnii11", "@golu.diwakar.6", "@taalib3147", "@_____ujjawal_veram", "@manishakamble5584", "@rajveer___5500", "@xetry___7", "@oye_lakshya81", "@devanksingh1899", "@junaid_kh3_", "@vinaysoni9443", "@samarthhh_.09", "@harsh_kumar_12367", "@samruddhi68664", "@ishugarg25", "@being___afzal", "@itx.__.micky__", "@yajah_and_kalp", "@akaayush207", "@sup.riyo777", "@gy624732", "@iamboy6545", "@shah_artist_ily", "@anay_singh_chandel_122", "@hema.hupta", "@sonisharma7554", "@suchit_kesharwani", "@mr_yashpal_004", "@hetal_rudakiya9", "@33nhvm6h", "@pinki383248", "@__oye._.aditya._.raj__12", "@dhonirohit15", "@indarjit_chhatria", "@ayush_yadav_6511", "@abhijit_kr_bauri_121", "@savitaben_0000", "@its.varad95", "@tsg_aditya_jatav", "@suro.jit2122", "@umair75570", "@burhanuddinpro135", "@krish_chandel_4206", "@ayanshjaiswal859", "@tulsi___suryavanshi", "@toxic._.skh._", "@s.a.m.i.r_u.d.d.i.n", "@kiran_____sardsr______jj", "@golu_prajapati_9928", "@ansh_rai587", "@samar.thya29", "@ravindermanjeet", "@x_boy_s_u_b_h_a_m_", "@negiguddiarjun", "@ros712271", "@rudramahe30", "@munawar_1985", "@its_brahaman_king_845418", "@devender_1878", "@chamiyal_ji8", "@rama_dhani_4242", "@siya_gupta_222", "@prithvi_thakur_00009", "@iam_rudra_71", "@s_u_b_h_o_11105", "@yash_singh_7891", "@sanghayaju", "@sathvikraman_20_13", "@myank3769", "@chivesh07", "@your_saksham_99", "@rishi_vlogs_000", "@itz_ritik_jatav50", "@anshu_sony_2580", "@girish_pawar_235", "@sanjuverma9780", "@___gannu.__.star", "@navdeep77585", "@saurav___kumar___sardar", "@ratan__prajapati", "@ganeshbhagatganeshbhagatka", "@kirtan.khanal", "@deejey_sourabh_mh33", "@aaryan_jivani_07", "@bhrtbhaaiibaamloliiyaaa", "@kalamurthykc", "@prem06136", "@904mahi", "@aakash_sahu_3112", "@kuldeep7878280", "@_prince_rathii_", "@yadav_mr_xx_ankit", "@prince_kal77", "@sanjay__lohra01", "@leopard.4098712", "@itzz_kris1234", "@sunnymishra4665", "@priyanshu19087", "@gona__10", "@hr_02_am_0007", "@____s_h_r_e_y_a_s_h_____", "@raj6732314", "@shivam_s.k_boss326", "@mohit__king__76k", "@zalaont", "@parthsinh__rajuput", "@itz_kano_gohil_67", "@sevak_parth.23", "@dilsa_ngma", "@jagdish_rathod_2.0", "@harshal_2300_", "@noir._.nector", "@__lalita_46", "@ofc__tg_.18", "@anujjj6638", "@raj_rajpoot315_a_s", "@raja_kushwaha_jii_01", "@i_m_ran_molla", "@golu__bihari___bhai", "@sona_devi_63", "@tarjan_29", "@konain__pathan00", "@met_sahab_ji_03", "@hlo_deepak_", "@official_xtr2", "@mr_gopii_750", "@factwalamantri", "@mr_subhan_rk_99", "@mr_sujit_883", "@your_satyam_singh_rajput_844", "@_ll_sky_mohit_ll_", "@pawvz100", "@aahrran_kanojia", "@nayan10194", "@pvt_.sai._07", "@ft.alfaizzz_", "@arti_chaudhary_2244", "@bishuram_reang", "@aryan.raj00111", "@cute_diya_3345", "@abhishek__0857", "@nileshraval303", "@_the_car_deteling_sachin_112", "@____bolero_b8_power", "@babluance1983", "@raju_boss__x302", "@jay___022", "@my_lifi_gol__ethickl_hackar__", "@mr__sachin__koshik_", "@princechourasiya018", "@shivraj__ptel", "@itz_rudra_wani", "@sohon___das2013", "@73danger_yt", "@dbaishali922", "@anshul.aia_99080", "@nikhil_sinh_75", "@dhritisman349", "@arshadkeeperboii17", "@mr_nishu_bhai_855", "@narendrakewat4785", "@lx__ajit__o1", "@bishno_____29___", "@saurav_kumar_84514", "@bikram_raj_003", "@laxmi.kushawah.71", "@kalpesh_gurav_260", "@mad_gaming0266", "@___useless___20", "@harshit.ishere__", "@romitatakhellambam68", "@abhishekprajapati__10k", "@vijaymishra7529", "@mr_anurag_yadav105", "@mr_mrs_deewan", "@dadds_call", "@__mr__tom__875", "@adarshverma_121314_", "@ravi___220405", "@jimmy___7117", "@arjun___28__bhurkade", "@up_57.ak", "@vishal_kamle_097", "@mohammad_a_y_a_n_", "@rajveer_singh_solanki_7896", "@dk817962", "@jr___aarish__786", "@kamalbhati_01", "@kushwah_ji_7_7", "@____sep.era", "@sameer_vaghela_0002", "@iam_munna_111", "@_iamaakashaggarwal", "@___armaan__018", "@lokeshkher687", "@pbx_syco03", "@arvindkumar94118", "@mr_akshy_9999", "@focus_onhustle", "@hawk.2772292", "@budraj_nayak", "@punit_haryana_009", "@salman_khan15523", "@ravi_sarkar_6363", "@its_ritik_patel_7", "@_gauttam_bhupendra_021_", "@not_pthn", "@mr_ravan_5600", "@_imblindyyy", "@_crazy_boy109", "@prem__smarty__007", "@bholarawat756", "@saharia.nur", "@its__chandan_singh__7295", "@xlindrajeet", "@archana42724", "@rishab_kashyap00", "@ssalim__mmirza__789", "@itz_______saina___________6490", "@nakesh_solanki5", "@mahandra_offf", "@rajeshparmar3467", "@sar_kim_125", "@ll__sufiiii__", "@___kartik0705___", "@____ak___ak___001", "@lieutenant_pushkar99", "@brocode_automotive_pimplegurav", "@poraginti", "@hyy_sudhir._s11", "@minusharma67890", "@traderdhruv890", "@aryan_madane_1115", "@its_samar_yadav_2727______ahir", "@___nabodit___", "@akhib8695", "@ranjeet._.singh._.indawat", "@haadi51639", "@aditya_kurund_boss", "@yourr_vanshit", "@vishal_bhai43499", "@ishaan_jatt_2009", "@aka.sanatan.7", "@king___bashir__0786", "@bhrat_panchal_vip_144", "@dipak__rana_on_fire", "@dipendra_rajbhar_93", "@kalpanarohit535", "@virutavar", "@i_am_yash_7776", "@rahul_goyat0", "@abhishek____darling", "@its.sann_sa_295", "@kanbha_koli_720", "@vexly7.anurxg", "@aditya_chandel", "@rajesh181540", "@kavy_9898", "@toman_jerry_307", "@01_prashant_1", "@baloch_x_anime", "@ll___aashu___bhai10k", "@talukdar.__", "@sachin.__1011", "@the_pranjal__0", "@faisu_khan_br22", "@its_omya_sarjine_7", "@yug_khimsuriya", "@pramilasonavane9", "@kushan_dubey", "@__pradeep_official10", "@manju__gupta__1234", "@simran426929", "@sameersinghhh.iyc", "@mr_mridu_4x", "@irfan_______7x", "@aayush_hr006", "@mr_perfect_07723", "@fit.shivu009", "@akashjagtap685", "@shaikh_hamza_op", "@gx___sunny", "@sulender.__001", "@rohit_brijwasi7", "@mayank_6_jaat", "@stylishboy67070", "@ramji_kobiya_1204", "@manan_kaushikk", "@ram_uikey2004", "@rdx___rehan_", "@your_chandrasen_here", "@its_ravi_kuswaha_909", "@umeir_sheikh_78", "@saniprajapati884", "@chitranshu.dhurve750", "@mr____krishna____9999", "@rohi_das011", "@rana_virat001", "@subo_king_2098", "@badmoah_ji_302", "@ankit_goswami147", "@mr_omkar_patil_5656", "@hardikian_suman_33_dey", "@ff_zain_786___", "@its_goldi_kahar", "@parinamdev01_", "@paras_sharma_180", "@rehan_pasha__777", "@pavanparmar909", "@a_s_v_i_t_b_h_a_i__555", "@rahul0o56", "@dheeraj_changra_0313", "@off_chandan_raj", "@itzz__arsh__x23", "@rhino.12693715", "@cv1212121212", "@spotter_aryyann.777", "@subhopramanik2024", "@editx.rhc", "@13_rk_lover_ii", "@itz__neeraj__official__", "@lembhersarpanch", "@dhoni_rajput_004", "@_sameer_vaishnav_01", "@mahesh_satiya969", "@deva__gujjar__007_", "@_vibe_with_aman_hub", "@znx_shiba_73", "@mr_reoo_", "@_ghosh_raj_18", "@preet6377love", "@bhavesh___nawab_8198", "@shivamdesai1329", "@mr_shyam_joshi", "@shivasuryadmc1", "@raunak_sahu_up66", "@ashish_dhoundiyal_", "@rajpaswan.90", "@_sanjay_meena_1000_", "@itz______arnab_00", "@slashyxdude", "@dikshasingh5067", "@salmansk786____", "@gagan_saini_315._", "@soura_bh8951", "@_aditya_yadav_8676", "@hardev_pb29", "@__saurab_pathak__", "@dev_yaduvanshiiiiii", "@mr_abhishek_yadav63", "@dhamel_harsh_official", "@pradeep_dj_88667", "@arshyan_9777", "@cuti__quin_20k", "@dnyandev844", "@ajayeroy11", "@zainx_____01", "@ig_koustab_", "@okky.ayyan", "@vasoyaneel_99", "@kishorpawar8752", "@mr__raj__r_s_", "@ankit6366173", "@kumaribittu929", "@sunil269420", "@ma_n_as_7", "@avinash_sarswat19", "@bheemgujjar98", "@rajesh_maheli___", "@ll_sann_ji_18", "@official_sonu_nokha_295", "@harshkashyap0610", "@_its_hasu_rabari", "@t_h_o_n_o_s_e_r_a_m_g_a_r_h", "@sanjeevlodhi806", "@sikander_rana_bhatpura", "@durgesh84089", "@kmanpreet34567", "@_itzz__yashuu_", "@khushal_aanjana_18", "@kashyap_ji_up_43_____", "@harsh_rohilla_15", "@ye_anuuu", "@x__hirdeypreet.s__1984", "@_the.uzairrr_", "@rajputt_parveen_007", "@offcial_rihan_kha_1", "@dheeraj_dhkd_006", "@hezaljain2024", "@ansh___yadav_ji18", "@rishi861504", "@happy0011915", "@__ashishhhhh__62___", "@roshan_mishar_1190", "@mehul_karotra9984", "@gabbar_singh_080", "@kishan_gupta_stm_86", "@ajay_gurjar_70k", "@king_of_pyare__", "@ns___________200__________999", "@ronak_meghwal_609", "@jot_cheema_003", "@m_j_m___8_6_3_0_0_4", "@cg__vikash_362", "@khe__enra_ashem", "@abhay447317", "@abhishekmaber810", "@andrew___lep__", "@zebra.1711724", "@rot_kora_officia", "@supr.abhatkumar", "@_ff_lover_ak_bapu_9x", "@mr_jusab_89nz", "@sha_shank8105", "@amarjeet__official__08", "@vloger_up19wala", "@sheezanahmadbaig_17", "@chandan582156", "@chota_jaat_333", "@fi73942", "@vipinthakur_98", "@_khxn19._", "@pratham_ahirwar_king_of_niwari", "@_dnraj_patel_", "@its_._kashyap_", "@bhati_banaa_001", "@zb.onwheels", "@x__uttam__king", "@kartik614141", "@goku_ff_2009_", "@itz_aarav_kaushik_", "@iam_prem_nayak__007", "@rohit___bhati___07", "@__mayur__saikia__", "@rk_thakor_official_01", "@tushar_1204king", "@elisabethmallick", "@rahul_jangid_0009", "@reindeer.711535", "@itz__yasin__1k", "@sajan_editor_14", "@motivational__mind_s", "@lx_ankku_750", "@maulik_thakor_offficial_", "@banna_thi.kerpura"];
+// har din ke baad kul jawan (Sena Pramukh samet)
+const DAYS=[1,10,26,40,122,NAMES.length],DUR=3.5;
+const c=document.getElementById('c'),x=c.getContext('2d'),$=id=>document.getElementById(id);
+// block sanik ki tasveer; dir 1 = daayi taraf dekhta hai
+function spr(dir,u,d,l,cap,capd){const o=document.createElement('canvas');o.width=360;o.height=480;const g=o.getContext('2d');g.scale(3,3);g.translate(60,0);g.scale(dir,1);
+ const poly=(col,p)=>{g.fillStyle=col;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.fill()};
+ const box=(X,Y,W,H,front,side,top,D=9)=>{poly(side,[X,Y,X-D,Y-D*.6,X-D,Y+H-D*.6,X,Y+H]);poly(top,[X,Y,X-D,Y-D*.6,X+W-D,Y-D*.6,X+W,Y]);poly(front,[X,Y,X+W,Y,X+W,Y+H,X,Y+H])};
+ box(-13,112,13,38,d,'#1c2014',u);box(3,112,13,38,u,d,l);box(-13,148,16,8,'#181818','#0a0a0a','#333');box(3,148,16,8,'#222','#0a0a0a','#444');
+ box(-25,62,9,38,d,'#20261a',u,6);
+ box(-16,60,34,52,u,d,l,11);box(-16,100,34,7,'#3a2a1a','#261b10','#4a3824',11);
+ box(-12,30,28,30,'#d49c6e','#9c6c46','#e6b488',11);g.fillStyle='#1a1a1a';g.fillRect(-1,41,4,5);g.fillRect(10,41,4,5);g.fillRect(1,53,11,2);
+ box(-14,20,32,12,cap,capd,cap,12);g.fillStyle=capd;g.fillRect(12,29,13,4);
+ box(-4,82,52,7,'#20242a','#111','#3b424c',4);box(-14,83,16,13,'#7a4c27','#4d2f17','#96622f',4);box(46,83,12,3,'#555','#333','#777',2);
+ box(10,70,12,30,l,d,l,5);box(14,89,12,10,'#d49c6e','#9c6c46','#e6b488',4);return o}
+// saamne aur peeche se sanik
+function spr2(back,u,d,l,cap,capd){const o=document.createElement('canvas');o.width=360;o.height=480;const g=o.getContext('2d');g.scale(3,3);g.translate(60,0);
+ const r=(a,b,w,h,col)=>{g.fillStyle=col;g.fillRect(a,b,w,h)};
+ r(-15,112,13,38,u);r(2,112,13,38,d);r(-16,148,15,8,'#151515');r(2,148,15,8,'#151515');
+ r(-30,62,10,42,l);r(20,62,10,42,d);r(-30,104,10,9,'#d49c6e');r(20,104,10,9,'#d49c6e');
+ r(-20,60,40,52,u);r(14,60,6,52,d);r(-20,100,40,7,'#3a2a1a');
+ r(-15,30,30,30,back?'#2a1c12':'#d49c6e');if(!back){r(-8,41,4,5,'#111');r(5,41,4,5,'#111');r(-6,53,12,2,'#111')}else r(-15,48,30,12,'#d49c6e');
+ r(-17,19,34,14,cap);r(-17,30,34,3,capd);
+ g.save();g.translate(0,84);g.rotate(-.65);r(-34,-4,68,8,'#1c1f24');r(-38,-4,16,13,'#7a4c27');g.restore();return o}
+const mk=(u,d,l,cap,capd)=>[spr(1,u,d,l,cap,capd),spr(-1,u,d,l,cap,capd),spr2(0,u,d,l,cap,capd),spr2(1,u,d,l,cap,capd)];
+const IND=mk('#687a3c','#46532a','#86994f','#4c5c2c','#313c1c'),LEAD=mk('#687a3c','#46532a','#86994f','#d51f2b','#7d1018'),PAK=mk('#5d6675','#3d444f','#788293','#1d5c39','#0f3721');
+// teer (> <) jaisi sena
+function army(n,side,max){const a=[];for(let k=0;a.length<n;k++){const m=Math.min(2*k+1,max);for(let j=0;j<m&&a.length<n;j++){const o=Math.ceil(j/2)*(j%2?1:-1);a.push({x:side*(170+k*120),z:o*105,k,p:a.length*1.7})}}return a}
+// maidan me sirf kuch block; baaki naam list me, search par ek block un naam ka ban jaata hai
+const VIS=DAYS.map(v=>Math.min(v,400));
+const A=army(VIS[VIS.length-1],1,21);A.forEach((s,i)=>{const d=VIS.findIndex(n=>i<n);s.i=i;s.ni=d?DAYS[d-1]+i-VIS[d-1]:0;s.n=NAMES[s.ni];s.day=d+1});
+const hero={x:300,z:-330,k:0,p:0,i:-1,day:1};
+const E=army(200000,-1,31),ecol=[];E.forEach(s=>(ecol[s.k]=ecol[s.k]||[]).push(s));ecol.forEach(q=>q.sort((a,b)=>b.z-a.z));
+// camera: (fx,fz) ko dekhta hai, yaw se 360 ghoomta hai
+let w,h,hz,f,yaw=0,tyaw=0,fx=0,fz=0,tfx=0,tfz=0,D=1350,tD=1350,ch=620,th=620,cx=0,cz=0,sn=0,cs=1,pick=-1,vid=0,drag=null,spin=false;
+function size(){const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);hz=h*.34;f=Math.max(w,400)*1.05}
+function clamp(){tfx=Math.max(-3500,Math.min(4900,tfx));tfz=Math.max(-2000,Math.min(2000,tfz))}
+const depth=(X,Z)=>(X-cx)*sn+(Z-cz)*cs,side=(X,Z)=>(X-cx)*cs-(Z-cz)*sn;
+const P=(X,Y,Z)=>{const k=f/Math.max(40,depth(X,Z));return[w/2+side(X,Z)*k,hz+(ch-Y)*k,k]};
+function line(a,b,col,wd){x.strokeStyle=col;x.lineWidth=wd;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+function box(col,a,b,r){x.fillStyle=col;x.beginPath();x.roundRect(a,b,...r);x.fill()}
+function poly(col,p){x.fillStyle=col;x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.fill()}
+function seen(X,Z,m){const d=depth(X,Z);return d>170&&d<4200&&Math.abs(side(X,Z))<d*(w/2/f)+m?d:0}
+// dir: sanik kis taraf dekh raha hai (+1 = +x)
+function man(set,dir,s,lift){const g=P(s.x,0,s.z),k=g[2],W=120*k,across=dir*cs,toward=-dir*sn;
+ const img=Math.abs(across)>.55?set[across>0?0:1]:set[toward>0?2:3];
+ if(k>.12){x.fillStyle='#0006';x.beginPath();x.ellipse(g[0],g[1],36*k,10*k,0,0,7);x.fill()}
+ x.drawImage(img,g[0]-60*k,g[1]-156*k-lift*k,W,160*k);return g}
+function tree(X,Z){const b=P(X,0,Z),k=b[2];x.fillStyle='#0005';x.beginPath();x.ellipse(b[0],b[1],80*k,18*k,0,0,7);x.fill();
+ x.fillStyle='#4a3222';x.fillRect(b[0]-13*k,b[1]-120*k,26*k,120*k);
+ [['#1f4a2b',0,150,85],['#1f4a2b',-55,125,55],['#2b6237',52,135,58],['#2b6237',-12,205,66],['#3a7a45',-26,228,38]].forEach(([col,dx,y,r])=>{x.fillStyle=col;x.beginPath();x.arc(b[0]+dx*k,b[1]-y*k,r*k,0,7);x.fill()})}
+// 3D dabba: sirf camera ki taraf wale chehre
+function cube(x0,x1,y0,y1,z0,z1,a,b,t){
+ const q=(col,p)=>poly(col,p.map(v=>P(...v)));
+ if(cx<x0)q(b,[[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]]);if(cx>x1)q(b,[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]);
+ if(cz<z0)q(a,[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]]);if(cz>z1)q(a,[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]);
+ q(t,[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]])}
+// army truck; dir = muh kis taraf
+function truck(T){const{x:X,z:Z,dir,col}=T,[a,b,t]=col,sp=(u,v)=>[Math.min(X+u*dir,X+v*dir),Math.max(X+u*dir,X+v*dir)];
+ const wheel=(u,z)=>cube(...sp(u-28,u+28),0,56,z-12,z+12,'#151515','#222','#2c2c2c'),near=cz<Z?-1:1;
+ [-110,-40,105].forEach(u=>wheel(u,Z-near*70));
+ const parts=[[sp(-165,45),40,175,70,['#6b6a45','#55543a','#86845a']],[sp(55,150),40,145,66,[a,b,t]]];
+ parts.sort((p,q)=>depth((q[0][0]+q[0][1])/2,Z)-depth((p[0][0]+p[0][1])/2,Z)).forEach(([u,y0,y1,hw,c3])=>cube(...u,y0,y1,Z-hw,Z+hw,...c3));
+ cube(...sp(150,153),92,132,Z-52,Z+52,'#9fd2e8','#9fd2e8','#9fd2e8');
+ [-110,-40,105].forEach(u=>wheel(u,Z+near*70))}
+const TREES=[],TRUCKS=[];
+for(let i=0;i<90;i++){const sx=-3400+i*92+(i*137%80),far=i%2?1:-1;TREES.push({x:sx,z:far*(1850+i*311%800)});if(sx>150&&i%3===0)TREES.push({x:sx,z:far*(820+i*197%500)})}
+[[520,900],[1150,880],[1800,900],[2600,880],[700,-900],[1600,-900]].forEach(([X,Z])=>TRUCKS.push({x:X,z:Z,dir:-1,col:['#56682f','#3f4c22','#718741']}));
+// ped aur truck fauj ke beech na aayen
+for(const L of[TREES,TRUCKS])for(const o of L)if(o.x>0&&Math.abs(o.z)<1350)o.z=Math.sign(o.z)*(Math.abs(o.z)+600);
+[[-600,1800],[-1300,1780],[-2100,1800],[-900,-1800],[-1900,-1800]].forEach(([X,Z])=>TRUCKS.push({x:X,z:Z,dir:1,col:['#4f5d55','#39453e','#66776d']}));
+function tag(s,g,hot){const k=g[2],fs=hot?17:Math.max(10,Math.min(13,19*k)),Y=g[1]-(hot?185:165+(s.k%2)*30)*k;
+ x.font='800 '+fs+'px system-ui';x.textAlign='center';const l=x.measureText(s.n).width+12;
+ box(hot||s.i===0?'#ffe27a':'#000c',g[0]-l/2,Y-fs-3,[l,fs+9,6]);x.fillStyle=hot||s.i===0?'#221a00':'#fff';x.fillText(s.n,g[0],Y+1)}
+function flag(X,z,pak,t){const p=P(X,0,z),k=p[2],a=Math.sin(t/260)*7*k;line(p,P(X,360,z),'#ddd',Math.max(2,7*k));
+ const fx0=p[0],fy=p[1]-360*k;(pak?['#0b5d2a']:['#ff9933','#fff','#138808']).forEach((col,n)=>{const hh=(pak?90:30)*k,y=fy+n*hh;poly(col,[[fx0,y],[fx0+140*k,y+a],[fx0+140*k,y+hh+a],[fx0,y+hh]])});
+ const mx=fx0+70*k,my=fy+45*k+a/2;x.beginPath();x.arc(mx,my,(pak?26:13)*k,0,7);if(pak){x.fillStyle='#fff';x.fill();x.fillStyle='#0b5d2a';x.beginPath();x.arc(mx+10*k,my-6*k,22*k,0,7);x.fill()}else{x.strokeStyle='#000080';x.lineWidth=Math.max(1,3*k);x.stroke()}}
+function peaks(col,base,amp,n,off){x.fillStyle=col;for(let i=0;i<n;i++){let a=i/n*6.2832+off-yaw;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)>1.1)continue;
+ const px=w/2+Math.tan(a)*f,ph=base+amp*Math.abs(Math.sin(i*12.9)),hw=f*4.2/n/Math.cos(a)**2;x.beginPath();x.moveTo(px-hw,hz);x.lineTo(px,hz-ph);x.lineTo(px+hw,hz);x.fill()}}
+function ground(a,b,col){const pts=[[a,b],[a+240,b],[a+240,b+240],[a,b+240]];if(pts.some(p=>depth(...p)<60))return;const q=pts.map(p=>P(p[0],0,p[1]));
+ if(q.every(p=>p[0]<0)||q.every(p=>p[0]>w))return;poly(col,q)}
+// mausam har 12 second me badalta hai: [naam, aasmaan upar, aasmaan neeche, pahad1, pahad2, zameen door, zameen paas, kya girta hai]
+const SKY=[['🌧️ Baarish wali raat','#121826','#3a4358','#333c52','#283042','#4a5142','#8b8a63','rain'],
+['🌅 Subah','#5b7fc4','#ffd9a0','#8a7fa8','#5f6686','#8c8a5a','#c2b377',''],
+['☀️ Tez dhoop','#2f86d6','#bfe4ff','#7d96b5','#5b7895','#7f9a52','#b9c275','sun'],
+['🌇 Shaam','#2b2a63','#ff9a62','#7a5580','#4f3f66','#80603f','#b08a55',''],
+['🌫️ Kohra','#8d98a3','#c9d0d4','#a3adb6','#8f9aa3','#7d8577','#a7a98f','fog'],
+['❄️ Barfbari','#5f7393','#cfdcea','#e3ebf5','#aebdd2','#b9c4cc','#eef2f4','snow']];
+const WT=12000;
+const mix=(a,b,u)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-u)+parseInt(b.substr(i,2),16)*u).toString(16).padStart(2,'0')).join('');
+function mausam(t){const n=Math.floor(t/WT)%SKY.length,prev=(n+SKY.length-1)%SKY.length,u=Math.min(1,(t%WT)/2000),now=SKY[n];
+ const col=i=>t<WT?now[i]:mix(SKY[prev][i],now[i],u);return{name:now[0],fall:now[7],u,c:[1,2,3,4,5,6].map(col)}}
+function girta(t,m){x.globalAlpha=m.u;
+ if(m.fall==='rain'){x.strokeStyle='#cdd8ff55';x.lineWidth=1.5;x.beginPath();for(let i=0;i<90;i++){const X=(i*97)%(w+60)-30,Y=(i*131+t*.6)%(h+40)-20;x.moveTo(X,Y);x.lineTo(X+3,Y+22)}x.stroke()}
+ if(m.fall==='snow'){x.fillStyle='#fff';for(let i=0;i<110;i++){x.beginPath();x.arc((i*97+Math.sin(t/700+i)*18+w)%w,(i*131+t*.06)%h,1.5+i%3,0,7);x.fill()}}
+ if(m.fall==='fog'){const g=x.createLinearGradient(0,hz-60,0,h);g.addColorStop(0,'#d5dade00');g.addColorStop(.2,'#d5dadecc');g.addColorStop(1,'#d5dade11');x.fillStyle=g;x.fillRect(0,hz-60,w,h-hz+60)}
+ if(m.fall==='sun'){const g=x.createRadialGradient(w*.8,130,4,w*.8,130,70);g.addColorStop(0,'#fffbe0');g.addColorStop(.3,'#ffd84a');g.addColorStop(1,'#ffd84a00');x.fillStyle=g;x.fillRect(0,0,w,hz)}
+ x.globalAlpha=1}
+function draw(t){
+ let day=DAYS.length,age=9;
+ if(vid){const e=Math.max(0,(t-vid)/1000),n=Math.floor(e/DUR);
+  if(n<DAYS.length){day=n+1;age=e-n*DUR;const s=A[n?VIS[n-1]:0];tfx=n?s.x+150+Math.min(400,age*120):0;tfz=0;tD=1100;th=420;tyaw=Math.sin(e*.45)*.5;pick=-1}else{vid=0;tfx=0;tfz=0;tD=1350;th=620;tyaw=0}}
+ if(spin)tyaw+=.006;
+ yaw+=(tyaw-yaw)*.12;fx+=(tfx-fx)*.08;fz+=(tfz-fz)*.08;D+=(tD-D)*.08;ch+=(th-ch)*.08;
+ sn=Math.sin(yaw);cs=Math.cos(yaw);cx=fx-D*sn;cz=fz-D*cs;
+ const M=mausam(t);let g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,M.c[0]);g.addColorStop(1,M.c[1]);x.fillStyle=g;x.fillRect(0,0,w,hz);
+ if(M.fall==='sun')girta(t,M);peaks(M.c[2],50,70,28,0);peaks(M.c[3],20,45,40,.07);
+ g=x.createLinearGradient(0,hz,0,h);g.addColorStop(0,M.c[4]);g.addColorStop(1,M.c[5]);x.fillStyle=g;x.fillRect(0,hz,w,h-hz);
+ const gx=Math.floor(cx/240)*240,gz=Math.floor(cz/240)*240;
+ for(let Z=gz-2880;Z<=gz+2880;Z+=240)for(let X=gx-2880;X<=gx+2880;X+=240)if(((X+Z)/240)&1)ground(X,Z,'#0000001c');
+ // saari cheezein door se paas ke order me
+ const items=[],tags=[];let hot=null;const add=(X,Z,m,fn)=>{const d=seen(X,Z,m);if(d)items.push([d,fn])};
+ const k0=Math.max(0,Math.floor((-cx-4200-170)/120)),k1=Math.min(ecol.length-1,Math.ceil((-cx+4200-170)/120));
+ for(let k=k0;k<=k1;k++)for(const s of ecol[k])add(s.x,s.z,80,()=>man(PAK,1,s,Math.max(0,Math.sin(t/400+s.p))*3));
+ const P0=pick>=0?A.find(s=>s.ni===pick)||hero:null;
+ for(const s of P0===hero?[...A,hero]:A){if(s.day>day)continue;let lift=Math.max(0,Math.sin(t/400+s.p))*3;
+  if(vid&&s.day===day){const first=day>1?VIS[day-2]:0,u=age-(s.i-first)/(VIS[day-1]-first)*1.8;if(u<0)continue;lift+=Math.max(0,1-u*2)**2*500}
+  add(s.x,s.z,80,()=>{x.globalAlpha=P0&&depth(s.x,s.z)<depth(P0.x,P0.z)&&Math.abs(side(s.x,s.z)-side(P0.x,P0.z))<170?.2:1;
+   const g=man(s.i?IND:LEAD,-1,s,lift);x.globalAlpha=1;
+   if(s===P0){hot=[s,g];x.strokeStyle='#ffd23f';x.lineWidth=4+Math.sin(t/150)*2;x.beginPath();x.ellipse(g[0],g[1],55*g[2],17*g[2],0,0,7);x.stroke()}
+   else if(s.i===0||depth(s.x,s.z)<1000)tags.push([s,g])})}
+ TREES.forEach(o=>add(o.x,o.z,150,()=>tree(o.x,o.z)));TRUCKS.forEach(o=>add(o.x,o.z,250,()=>truck(o)));
+ for(let Z=-2400;Z<2400;Z+=150)add(0,Z+75,100,()=>{if(depth(0,Z)<60||depth(0,Z+150)<60)return;const wd=Math.max(1,6*f/depth(0,Z));line(P(0,0,Z),P(0,120,Z),'#2a2420',wd*1.6);
+  [40,100].forEach(y=>line(P(0,y,Z),P(0,y,Z+150),'#9aa0c0',Math.max(1,wd*.4)));line(P(0,40,Z),P(0,100,Z+150),'#646b95',Math.max(1,wd*.5));line(P(0,100,Z),P(0,40,Z+150),'#646b95',Math.max(1,wd*.5))});
+ add(-110,520,200,()=>flag(-110,520,1,t));add(110,520,200,()=>flag(110,520,0,t));
+ items.sort((a,b)=>b[0]-a[0]).forEach(i=>i[1]());
+ // naam ek dusre par na chadhe: paas wale pehle
+ const used=[];x.font='800 12px system-ui';tags.sort((a,b)=>(b[0].i===0)-(a[0].i===0)||b[1][2]-a[1][2]);
+ if(hot){const g=hot[1];used.push([g[0]-90,g[1]-185*g[2]-22,180,30])}
+ for(const [s,g] of tags){const l=x.measureText(s.n).width+14,r=[g[0]-l/2,g[1]-(165+(s.k%2)*30)*g[2]-16,l,23];
+  if(used.some(u=>r[0]<u[0]+u[2]&&r[0]+l>u[0]&&r[1]<u[1]+u[3]&&r[1]+23>u[1]))continue;used.push(r);tag(s,g)}
+ if(hot)tag(...hot,1);
+ if(M.fall!=='sun')girta(t,M);
+ const total=DAYS[day-1]-1,sc=Math.min(1,w/380),iR=cs>=0;x.textAlign='center';x.fillStyle='#fff';x.font='800 '+12*sc+'px system-ui';x.fillText('PAKISTAN ☪',w*(iR?.17:.83),20);x.fillText('HAMARI FAUJ 🇮🇳',w*(iR?.83:.17),20);
+ x.font='900 '+24*sc+'px system-ui';x.fillText('2,00,000',w*(iR?.17:.83),46);x.fillText(total,w*(iR?.83:.17),46);
+ box('#ffd23f',w/2-36,8,[72,24,7]);x.fillStyle='#221a00';x.font='900 14px system-ui';x.fillText('DAY '+day,w/2,25);x.fillStyle='#ffa53d';x.font='900 18px system-ui';x.fillText('VS',w/2,50);
+ box('#c91f1f',w/2-120,58,[240,24,6]);x.fillStyle='#fff';x.font='800 11px system-ui';x.fillText('TARGET: 30 DIN • 2,00,000 JAWAN',w/2,74);
+ x.font='800 12px system-ui';x.textAlign='center';box('#000a',w/2-90,h-34,[180,26,13]);x.fillStyle='#fff';x.fillText(M.name,w/2,h-17);
+ requestAnimationFrame(draw)}
+c.onpointerdown=e=>{vid=0;spin=false;drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;const mx=e.clientX-drag[0],my=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+ tyaw-=mx*.008;tfx+=my*3*Math.sin(tyaw);tfz+=my*3*Math.cos(tyaw);clamp()};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+$('rl').onclick=()=>{vid=0;spin=false;tyaw-=Math.PI/4};$('rr').onclick=()=>{vid=0;spin=false;tyaw+=Math.PI/4};$('spin').onclick=()=>{vid=0;spin=!spin};
+$('near').onclick=()=>{vid=0;tD=Math.max(450,tD-300);th=Math.max(260,th-90)};$('far').onclick=()=>{vid=0;tD=Math.min(2400,tD+300);th=Math.min(1000,th+120)};
+const view0=()=>{vid=0;spin=false;tyaw=Math.round(yaw/6.2832)*6.2832;tfx=0;tfz=0;tD=1350;th=620};
+$('home').onclick=()=>{view0();pick=-1;$('m').textContent='';$('sug').textContent=''};
+$('play').onclick=()=>{view0();vid=performance.now();pick=-1;$('m').textContent='';c.scrollIntoView({behavior:'smooth',block:'center'})};
+const norm=s=>s.toLowerCase().replace(/^.*instagram\.com\//,'').replace(/[^a-z0-9]/g,'');
+const KEYS=NAMES.map(norm);
+// kitne akshar badalne padenge (naam ke kisi bhi hisse se)
+function dist(a,b){let p=Array(b.length+1).fill(0),q=[];for(let i=1;i<=a.length;i++){q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return Math.min(...p)}
+function match(v){const k=norm(v);if(k.length<2)return[];
+ return KEYS.map((n,i)=>{const at=n.indexOf(k);const sc=n===k?0:at===0?1:at>0?2:k.length>2?3+dist(k,n)+Math.abs(n.length-k.length)/100:99;return[sc,i]})
+  .filter(([sc])=>sc<3||sc<4+Math.floor(k.length*.4)).sort((a,b)=>a[0]-b[0]).slice(0,6)}
+function go(i){view0();pick=i;let o=A.find(s=>s.ni===i);if(!o){o=hero;hero.n=NAMES[i]}tfx=o.x;tfz=o.z;tD=460;th=330;$('sug').textContent='';$('q').value=NAMES[i];$('q').blur();
+ $('m').textContent='🫡 '+NAMES[i]+(i?', aap jawan number '+i+' hain!':', Sena Pramukh!');c.scrollIntoView({behavior:'smooth',block:'center'})}
+function chips(list){$('sug').textContent='';list.forEach(([,i])=>{const b=document.createElement('button');b.type='button';b.textContent=NAMES[i];b.onclick=()=>go(i);$('sug').append(b)})}
+$('q').oninput=()=>{pick=-1;const l=match($('q').value);chips(l);$('m').textContent=l.length?'Apne naam par tap kijiye 👇':''};
+$('f').onsubmit=e=>{e.preventDefault();if(!norm($('q').value)){$('q').focus();return}
+ const l=match($('q').value);if(l.length&&(l[0][0]===0||l.length===1&&l[0][0]<3))return go(l[0][1]);
+ chips(l);pick=-1;$('m').textContent=l.length?'Kya aap inme se hain? Apne naam par tap kijiye 👇':'Yeh naam list me nahi mila. 16 December ke baad follow kiya hai to agle update me judega.'};
+addEventListener('resize',size);size();requestAnimationFrame(draw);
+</script></body></html>
