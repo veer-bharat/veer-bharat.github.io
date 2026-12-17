@@ -186,7 +186,13 @@ function dist(a,b){let p=Array(b.length+1).fill(0),q=[];for(let i=1;i<=a.length;
 function match(v){const k=norm(v);if(k.length<2)return[];
  return KEYS.map((n,i)=>{const at=n.indexOf(k);const sc=n===k?0:at===0?1:at>0?2:k.length>2?3+dist(k,n)+Math.abs(n.length-k.length)/100:99;return[sc,i]})
   .filter(([sc])=>sc<3||sc<4+Math.floor(k.length*.4)).sort((a,b)=>a[0]-b[0]).slice(0,6)}
-function go(i){view0();pick=i;let o=A.find(s=>s.ni===i);if(!o){o=hero;hero.n=NAMES[i]}tfx=o.x;tfz=o.z;tD=460;th=330;$('sug').textContent='';$('q').value=NAMES[i];$('q').blur();
+// search par fauji andaaz me username bolna (phone ki awaaz se, bhaari aur dheemi)
+function bolo(i){if(!('speechSynthesis'in window))return;const S=speechSynthesis;S.cancel();
+ const naam=NAMES[i].slice(1).replace(/[._]+/g,' ').replace(/\d+/g,' ').trim()||NAMES[i].slice(1);
+ const u=new SpeechSynthesisUtterance(naam+'! जय हिंद!');u.lang='hi-IN';u.pitch=.55;u.rate=.85;u.volume=1;
+ const hi=S.getVoices().filter(v=>/^(hi|en.IN)/i.test(v.lang));const v=hi.find(v=>/(^|[^e])male|hemant|madhur|prabhat|ravi/i.test(v.name))||hi.find(v=>/^hi/i.test(v.lang));if(v)u.voice=v;S.speak(u)}
+if('speechSynthesis'in window)speechSynthesis.getVoices();
+function go(i){bolo(i);view0();pick=i;let o=A.find(s=>s.ni===i);if(!o){o=hero;hero.n=NAMES[i]}tfx=o.x;tfz=o.z;tD=460;th=330;$('sug').textContent='';$('q').value=NAMES[i];$('q').blur();
  $('m').textContent='🫡 '+NAMES[i]+(i?', aap jawan number '+i+' hain!':', Sena Pramukh!');c.scrollIntoView({behavior:'smooth',block:'center'})}
 function chips(list){$('sug').textContent='';list.forEach(([,i])=>{const b=document.createElement('button');b.type='button';b.textContent=NAMES[i];b.onclick=()=>go(i);$('sug').append(b)})}
 $('q').oninput=()=>{pick=-1;const l=match($('q').value);chips(l);$('m').textContent=l.length?'Apne naam par tap kijiye 👇':''};
